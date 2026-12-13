@@ -1,0 +1,114 @@
+/* css/contact-details.css */
+
+/* Base Reset for this page */
+.contact-page-wrapper {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Contact Header */
+.contact-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    padding: 20px 0;
+}
+
+.contact-title-area {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.avatar-circle {
+    font-size: 40px;
+    background: #e0e0e0;
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-name {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: #111;
+    font-weight: 600;
+}
+
+.meta-text {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.btn-green {
+    background-color: #28a745;
+    color: white;
+}
+.btn-green:hover { background-color: #218838; }
+
+.btn-orange {
+    background-color: #ffc107;
+    color: #111;
+}
+.btn-orange:hover { background-color: #e0a800; }
+
+/* Cards */
+.details-card, .notes-card {
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+/* Details Grid */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    font-size: 16px;
+    color: #111;
+    font-weight: 500;
+}
