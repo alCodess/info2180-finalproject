@@ -1,20 +1,36 @@
-<section class="notes-container"> 
+<!DOCTYPE html>
+<html>
 
-    <h3>Notes</h3>
+<head>
+    <title>Dolphin CRM - Notes</title>
 
-      <div id="notes-list">
-        <!-- Notes that existed before will be here -->
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
 
-      </div>
+<body>
+  <div id="contact-details" data-contact-id="1"></div>
+    <section class="notes-container">
 
-    <div class="add-comment">
-        <h4> Add a note about this contact</h4>
+        <h3>Notes</h3>
 
-        <textarea id="note-content" placeholder="Enter note here"></textarea>
-       
-        <button type="button" id="add-note">
-            Add Note 
-        </button>
+        <div id="notes-list">
+            <!-- Existing notes will appear here -->
+        </div>
 
-    </div>
-  <script src="js/notes.js"></script>
+        <div class="add-comment">
+            <h4>Add a note about this contact</h4>
+
+            <textarea id="note-content" placeholder="Enter note here"></textarea>
+
+            <button type="button" id="add-note">
+                Add Note
+            </button>
+        </div>
+
+    </section>
+
+    <script src="js/notes.js"></script>
+
+</body>
+</html>
