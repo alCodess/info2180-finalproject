@@ -1,0 +1,167 @@
+/*
+ * Author: Alwyn Brown
+ * Created: December 19, 2026
+ */
+
+
+/* Set the default styling for the entire page. */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Style the page background and default text. */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    color: #1f2937;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Style the dark navigation bar at the top. */
+.site-header {
+    background-color: #1f2937;
+    color: #ffffff;
+    padding: 15px 30px;
+}
+
+
+/* Arrange the dolphin icon and website name beside each other. */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* Set the size of the dolphin icon. */
+.brand-icon {
+    font-size: 20px;
+}
+
+
+/* Position the login form in the centre of the page. */
+.login-container {
+    width: 100%;
+    max-width: 350px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+
+/* Centre the Login heading above the form. */
+.login-container h1 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 25px;
+    color: #1f2937;
+}
+
+
+/* Add spacing between the form fields. */
+.form-group {
+    margin-bottom: 15px;
+}
+
+
+/* Style the email and password boxes. */
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+}
+
+
+/* Change the border colour when an input is selected. */
+.form-group input:focus {
+    border-color: #4f46e5;
+}
+
+
+/* Style the message area used for login errors. */
+.login-message {
+    color: #dc2626;
+    font-size: 14px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+
+/* Hide the message area when there is no message. */
+.login-message:empty {
+    display: none;
+}
+
+
+/* Style the Login button. */
+#login-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: #4f46e5;
+    color: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+
+/* Change the button colour when the mouse moves over it. */
+#login-button:hover {
+    background-color: #4338ca;
+}
+
+
+/* Show a different appearance when the button is pressed. */
+#login-button:active {
+    background-color: #3730a3;
+}
+
+
+/* Style the footer at the bottom of the page. */
+.site-footer {
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #f3f4f6;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+
+/* Hide labels visually while keeping them available to screen readers. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* Adjust the navigation bar padding on smaller screens. */
+@media (max-width: 480px) {
+
+    .site-header {
+        padding: 15px 20px;
+    }
+
+    .login-container {
+        max-width: 100%;
+        padding: 30px 25px;
+    }
+}
