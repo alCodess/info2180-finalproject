@@ -1,12 +1,16 @@
-/* css/contact-details.css */
-
-/* Base Reset for this page */
-.contact-page-wrapper {
+body {
+    margin: 0;
+    background-color: #f4f5f7;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.contact-page-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px;
     color: #333;
 }
 
-/* Contact Header */
 .contact-header {
     display: flex;
     justify-content: space-between;
@@ -45,7 +49,6 @@
     margin-bottom: 4px;
 }
 
-/* Action Buttons */
 .action-buttons {
     display: flex;
     gap: 10px;
@@ -68,16 +71,17 @@
     background-color: #28a745;
     color: white;
 }
+
 .btn-green:hover { background-color: #218838; }
 
 .btn-orange {
     background-color: #ffc107;
     color: #111;
 }
+
 .btn-orange:hover { background-color: #e0a800; }
 
-/* Cards */
-.details-card, .notes-card {
+.details-card {
     background: #ffffff;
     border-radius: 8px;
     border: 1px solid #e0e0e0;
@@ -86,7 +90,6 @@
     box-shadow: 0 2px 5px rgba(0,0,0,0.02);
 }
 
-/* Details Grid */
 .details-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;

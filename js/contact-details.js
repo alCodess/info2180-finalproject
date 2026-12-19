@@ -1,15 +1,15 @@
-// js/contact-details.js
 document.addEventListener("DOMContentLoaded", function() {
-    // Get contact ID from the URL (e.g., contact_details.php?id=1)
+    // get contact ID
     const urlParams = new URLSearchParams(window.location.search);
     const contactId = urlParams.get('id');
+    window.contactId = contactId;
 
     if (!contactId) {
         alert("No contact ID provided in URL.");
         return;
     }
 
-    // Fetch Contact Details
+    // get contact details
     function loadContactDetails() {
         fetch(`../api/contact-details/get_contact.php?id=${contactId}`)
             .then(response => response.json())
@@ -17,14 +17,12 @@ document.addEventListener("DOMContentLoaded", function() {
                 if (result.status === 'success') {
                     const c = result.data;
                     
-                    // Populate UI
                     document.getElementById('contact-title').textContent = c.title;
                     document.getElementById('contact-fullname').textContent = c.firstname + ' ' + c.lastname;
                     document.getElementById('contact-email').textContent = c.email;
                     document.getElementById('contact-telephone').textContent = c.telephone;
                     document.getElementById('contact-company').textContent = c.company;
                     
-                    // Format Dates
                     const createdDate = new Date(c.created_at);
                     const updatedDate = new Date(c.updated_at);
                     const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
@@ -35,7 +33,6 @@ document.addEventListener("DOMContentLoaded", function() {
                     document.getElementById('creator-name').textContent = c.creator_name || 'Unknown';
                     document.getElementById('assignee-name').textContent = c.assignee_name || 'Unassigned';
 
-                    // Set correct button text for Switch Type
                     const switchBtn = document.getElementById('switchTypeBtn');
                     if (c.type === 'Sales Lead') {
                         switchBtn.textContent = '🔄 Switch to Support';
@@ -49,17 +46,17 @@ document.addEventListener("DOMContentLoaded", function() {
             .catch(error => console.error('Error fetching details:', error));
     }
 
-    // Handle "Assign to me"
+    // assign
     document.getElementById('assignBtn').addEventListener('click', function() {
         updateContact('assign');
     });
 
-    // Handle "Switch Type"
+    // switch
     document.getElementById('switchTypeBtn').addEventListener('click', function() {
         updateContact('switch_type');
     });
 
-    // Helper function to send updates via AJAX
+    //AJAX
     function updateContact(action) {
         fetch('../api/contact-details/update_contact.php', {
             method: 'POST',
@@ -69,14 +66,12 @@ document.addEventListener("DOMContentLoaded", function() {
         .then(response => response.json())
         .then(result => {
             if (result.status === 'success') {
-                loadContactDetails(); // Reload data to show updated timestamps/names
+                loadContactDetails();
             } else {
                 alert(result.message);
             }
         })
         .catch(error => console.error('Error updating contact:', error));
     }
-
-    // Initial load
     loadContactDetails();
 });
