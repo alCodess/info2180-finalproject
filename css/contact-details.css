@@ -72,7 +72,8 @@
     background-color: #e0a800;
 }
 
-.details-card {
+.details-card,
+.notes-card {
     background: #ffffff;
     border-radius: 8px;
     border: 1px solid #e0e0e0;
@@ -103,4 +104,47 @@
     font-size: 16px;
     color: #111;
     font-weight: 500;
+}
+
+.notes-card h3 {
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.note {
+    border-bottom: 1px solid #eee;
+    padding: 15px 0;
+}
+
+.note-author {
+    font-weight: 600;
+    margin: 0 0 5px 0;
+}
+
+.note-comment {
+    margin: 0 0 5px 0;
+}
+
+.note-date {
+    font-size: 12px;
+    color: #888;
+    margin: 0;
+}
+
+.add-comment textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+#add-note {
+    margin-top: 10px;
+    background: #4f46e5;
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
 }

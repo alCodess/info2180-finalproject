@@ -1,0 +1,27 @@
+<div class="page-header">
+    <h2>Dashboard</h2>
+    <button id="add-contact-btn" class="btn-primary">+ Add Contact</button>
+</div>
+
+<div class="card">
+    <div class="filters">
+        <strong>Filter By:</strong>
+        <a href="#" class="filter-link active" data-filter="all">All</a>
+        <a href="#" class="filter-link" data-filter="sales">Sales Leads</a>
+        <a href="#" class="filter-link" data-filter="support">Support</a>
+        <a href="#" class="filter-link" data-filter="assigned">Assigned to me</a>
+    </div>
+
+    <table class="contacts-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Company</th>
+                <th>Type</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="contacts-body"></tbody>
+    </table>
+</div>

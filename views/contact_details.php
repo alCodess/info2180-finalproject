@@ -1,6 +1,3 @@
-<?php
-require_once __DIR__ . '/../includes/db.php';
-?>
 <div class="contact-page-wrapper">
 
     <div class="contact-header">
@@ -39,6 +36,16 @@ require_once __DIR__ . '/../includes/db.php';
                 <span class="detail-label">Assigned To</span>
                 <span class="detail-value" id="assignee-name"></span>
             </div>
+        </div>
+    </div>
+
+    <div class="notes-card">
+        <h3>Notes</h3>
+        <div id="notes-list"></div>
+        <div class="add-comment">
+            <h4>Add a note about this contact</h4>
+            <textarea id="note-content" placeholder="Enter note here"></textarea>
+            <button type="button" id="add-note">Add Note</button>
         </div>
     </div>
 

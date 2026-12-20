@@ -1,6 +1,6 @@
 window.contactId = null;
 
-window.loadContactDetails = function(id) {
+window.loadContactDetails = function (id) {
     if (id) {
         window.contactId = id;
     } else {
@@ -9,17 +9,21 @@ window.loadContactDetails = function(id) {
     }
 
     if (!window.contactId) {
-        alert("No contact ID provided.");
+        alert('No contact ID provided.');
         return;
     }
 
-    fetch('../api/contact-details/get_contact.php?id=' + window.contactId)
-        .then(function(response) {
+    fetch('api/contact-details/get_contact.php?id=' + window.contactId)
+        .then(function (response) {
             return response.json();
         })
-        .then(function(result) {
+        .then(function (result) {
             if (result.status === 'success') {
                 var c = result.data;
+                var titleEl = document.getElementById('contact-title');
+                if (!titleEl) {
+                    return;
+                }
 
                 document.getElementById('contact-title').textContent = c.title;
                 document.getElementById('contact-fullname').textContent = c.firstname + ' ' + c.lastname;
@@ -33,7 +37,6 @@ window.loadContactDetails = function(id) {
 
                 document.getElementById('created-date').textContent = createdDate.toLocaleDateString('en-US', options);
                 document.getElementById('updated-date').textContent = updatedDate.toLocaleDateString('en-US', options);
-
                 document.getElementById('creator-name').textContent = c.creator_name || 'Unknown';
                 document.getElementById('assignee-name').textContent = c.assignee_name || 'Unassigned';
 
@@ -47,45 +50,37 @@ window.loadContactDetails = function(id) {
                 alert(result.message);
             }
         })
-        .catch(function(error) {
+        .catch(function (error) {
             console.error('Error fetching details:', error);
         });
 };
 
 function updateContact(action) {
-    fetch('../api/contact-details/update_contact.php', {
+    fetch('api/contact-details/update_contact.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: window.contactId, action: action })
     })
-    .then(function(response) {
-        return response.json();
-    })
-    .then(function(result) {
-        if (result.status === 'success') {
-            window.loadContactDetails(window.contactId);
-        } else {
-            alert(result.message);
-        }
-    })
-    .catch(function(error) {
-        console.error('Error updating contact:', error);
-    });
+        .then(function (response) {
+            return response.json();
+        })
+        .then(function (result) {
+            if (result.status === 'success') {
+                window.loadContactDetails(window.contactId);
+            } else {
+                alert(result.message);
+            }
+        })
+        .catch(function (error) {
+            console.error('Error updating contact:', error);
+        });
 }
 
-document.addEventListener("DOMContentLoaded", function() {
-    var assignBtn = document.getElementById('assignBtn');
-    var switchBtn = document.getElementById('switchTypeBtn');
-
-    if (assignBtn) {
-        assignBtn.addEventListener('click', function() {
-            updateContact('assign');
-        });
+document.addEventListener('click', function (event) {
+    if (event.target && event.target.id === 'assignBtn') {
+        updateContact('assign');
     }
-
-    if (switchBtn) {
-        switchBtn.addEventListener('click', function() {
-            updateContact('switch_type');
-        });
+    if (event.target && event.target.id === 'switchTypeBtn') {
+        updateContact('switch_type');
     }
 });
