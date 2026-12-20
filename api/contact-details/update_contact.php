@@ -21,7 +21,6 @@ if ($action == 'assign') {
     $stmt = $pdo->prepare("UPDATE contacts SET assigned_to = :user_id, updated_at = NOW() WHERE id = :id");
     $stmt->execute(['user_id' => $user_id, 'id' => $contact_id]);
     echo json_encode(["status" => "success", "message" => "Contact assigned to you"]);
-
 } elseif ($action == 'switch_type') {
     $stmt = $pdo->prepare("SELECT type FROM contacts WHERE id = :id");
     $stmt->execute(['id' => $contact_id]);

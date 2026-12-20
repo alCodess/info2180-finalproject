@@ -1,26 +1,11 @@
 <?php
-session_start();
-
-if (!isset($_SESSION['user_id'])) {
-    header("Location: ../login.php");
-    exit;
-}
+require_once __DIR__ . '/../includes/db.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Details - Dolphin CRM</title>
-    <link rel="stylesheet" href="../css/contact-details.css">
-</head>
-<body>
-
 <div class="contact-page-wrapper">
 
     <div class="contact-header">
         <div class="contact-title-area">
-            <div class="avatar-circle">👤</div>
+            <div class="avatar-circle"></div>
             <div>
                 <h1 class="contact-name">
                     <span id="contact-title"></span> <span id="contact-fullname"></span>
@@ -31,8 +16,8 @@ if (!isset($_SESSION['user_id'])) {
         </div>
 
         <div class="action-buttons">
-            <button id="assignBtn" class="btn btn-green">✔ Assign to me</button>
-            <button id="switchTypeBtn" class="btn btn-orange">🔄 Switch Type</button>
+            <button id="assignBtn" class="btn btn-green">Assign to me</button>
+            <button id="switchTypeBtn" class="btn btn-orange">Switch Type</button>
         </div>
     </div>
 
@@ -57,10 +42,4 @@ if (!isset($_SESSION['user_id'])) {
         </div>
     </div>
 
-    <!-- M4 notes here -->
-
 </div>
-
-<script src="../js/contact-details.js"></script>
-</body>
-</html>

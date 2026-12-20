@@ -1,14 +1,9 @@
-body {
-    margin: 0;
-    background-color: #f4f5f7;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
 .contact-page-wrapper {
     max-width: 1000px;
     margin: 0 auto;
     padding: 40px;
     color: #333;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .contact-header {
@@ -26,14 +21,10 @@ body {
 }
 
 .avatar-circle {
-    font-size: 40px;
     background: #e0e0e0;
     border-radius: 50%;
     width: 70px;
     height: 70px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
 .contact-name {
@@ -61,10 +52,6 @@ body {
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: background 0.2s;
 }
 
 .btn-green {
@@ -72,14 +59,18 @@ body {
     color: white;
 }
 
-.btn-green:hover { background-color: #218838; }
+.btn-green:hover {
+    background-color: #218838;
+}
 
 .btn-orange {
     background-color: #ffc107;
     color: #111;
 }
 
-.btn-orange:hover { background-color: #e0a800; }
+.btn-orange:hover {
+    background-color: #e0a800;
+}
 
 .details-card {
     background: #ffffff;
@@ -87,7 +78,6 @@ body {
     border: 1px solid #e0e0e0;
     padding: 30px;
     margin-bottom: 30px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
 }
 
 .details-grid {
@@ -107,7 +97,6 @@ body {
     color: #888;
     text-transform: uppercase;
     margin-bottom: 5px;
-    letter-spacing: 0.5px;
 }
 
 .detail-value {
