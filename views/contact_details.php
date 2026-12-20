@@ -41,5 +41,20 @@ require_once __DIR__ . '/../includes/db.php';
             </div>
         </div>
     </div>
+<div class="notes-container" id="contact-details"
+     data-contact-id="<?php echo htmlspecialchars($_GET['id'] ?? ''); ?>">
+
+    <h3>Notes</h3>
+
+    <div id="notes-list"></div>
+
+    <div class="add-comment">
+        <h4>Add a note about this contact</h4>
+        <textarea id="note-content" placeholder="Enter note here"></textarea>
+        <button type="button" id="add-note">Add Note</button>
+    </div>
 
 </div>
+
+</div>
+<script src="../js/notes.js"></script>

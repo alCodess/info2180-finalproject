@@ -89,3 +89,5 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 });
+
+<script src="../js/notes.js"></script>

@@ -1,80 +1,66 @@
 <?php
 session_start();
-
 header('Content-Type: application/json');
 
-
-//if alwyn use this session variable 
-if(!isset($_Session['user_id'])){
-    echo json_encode([
-        "success" => false,
-        "message" => "You must be logged in to add a note"
-    ]);
+if (!isset($_SESSION['user_id'])) {
+    echo json_encode(["success" => false, "message" => "You must be logged in."]);
     exit;
 }
-//incase the person responsible for databases name it that
-require_once 'includes/database.php'
 
-if( isset($_Post['contact_id'])) {
+require_once __DIR__ . '/includes/db.php';
+
+if (isset($_POST['contact_id'])) {
     $contact_id = $_POST['contact_id'];
-}else{ 
+} else {
     $contact_id = '';
-
 }
 
-if(isset($_Post['comment'])){
-    $comment - trim($_POST['comment']);
-
-}else{
+if (isset($_POST['comment'])) {
+    $comment = trim($_POST['comment']);
+} else {
     $comment = '';
 }
 
 $user_id = $_SESSION['user_id'];
 
-if(!filter_var($contact_id,FILTER_) || $contact_id <= 0) {
-    echo json_encode([
-        "success" => false,
-        "message" => "Invalid contact ID."
-    ]);
+if (!filter_var($contact_id, FILTER_VALIDATE_INT) || $contact_id <= 0) {
+    echo json_encode(["success" => false, "message" => "Invalid contact ID."]);
     exit;
 }
-if(!filter_var($comment,))
 
-
-$conn->begin_transaction();
+if ($comment === '') {
+    echo json_encode(["success" => false, "message" => "Please enter a note."]);
+    exit;
+}
 
 try {
+    $pdo->beginTransaction();
 
-    $sql = "INSERT INTO Notes (contact_id, user_id, comment)
+    $sql = "INSERT INTO notes (contact_id, created_by, comment)
             VALUES (?, ?, ?)";
 
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("iis", $contact_id, $user_id, $comment);
-    $stmt->execute();
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([$contact_id, $user_id, $comment]);
 
-    // Update the contact's updated_at
-    $update = "UPDATE Contacts
-               SET updated_at = NOW()
-               WHERE id = ?";
+    $update = "UPDATE contacts SET updated_at = NOW() WHERE id = ?";
+    $stmt2 = $pdo->prepare($update);
+    $stmt2->execute([$contact_id]);
 
-    $stmt2 = $conn->prepare($update);
-    $stmt2->bind_param("i", $contact_id);
-    $stmt2->execute();
-
-    // Save changes
-    $conn->commit();
+    $pdo->commit();
 
     echo json_encode([
         "success" => true,
         "message" => "Note added successfully."
     ]);
 
-} catch (Exception $e) {
-
-    $conn->rollback();
+} catch (PDOException $e) {
+    if ($pdo->inTransaction()) {
+        $pdo->rollBack();
+    }
 
     echo json_encode([
         "success" => false,
         "message" => "Unable to add note."
     ]);
 }
+?>
